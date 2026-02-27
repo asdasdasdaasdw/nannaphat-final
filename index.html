@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - My Hobbies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Additional styles for the mini-game only (does not affect original page) -->
+    <style>
+        /* ---------- BLOCK BLAST GAME STYLES (ADDED ONLY) ---------- */
+        .game-container {
+            background: rgba(20, 25, 50, 0.8);
+            backdrop-filter: blur(6px);
+            border-radius: 40px;
+            padding: 2rem;
+            margin-top: 3rem;
+            border: 2px solid #7f92ff;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+        .board-section {
+            text-align: center;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(8, 40px);
+            gap: 4px;
+            background: #0c0f24;
+            padding: 12px;
+            border-radius: 24px;
+            border: 2px solid #6e85ff;
+            margin: 10px auto;
+        }
+        .cell {
+            width: 40px;
+            height: 40px;
+            background: #2a2f60;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+            transition: 0.1s;
+            box-shadow: inset 0 -2px 0 rgba(0,0,0,0.3);
+            cursor: pointer;
+            user-select: none;
+        }
+        .cell.filled {
+            background: #f7b731;
+            background: linear-gradient(145deg, #f7b731, #f39c12);
+            color: #1e1e2f;
+            box-shadow: inset 0 -2px 0 #b96f0b;
+        }
+        .pieces-panel {
+            background: #151a33;
+            border-radius: 30px;
+            padding: 1.5rem;
+            min-width: 160px;
+            border: 2px solid #9b8cff;
+        }
+        .piece-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .piece-block {
+            width: 35px;
+            height: 35px;
+            background: #f7b731;
+            border-radius: 8px;
+            box-shadow: 0 4px 0 #b25900;
+            color: black;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .game-btn {
+            background: #5e72e4;
+            border: none;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 8px 0;
+            transition: 0.15s;
+            border: 1px solid #9fb1ff;
+        }
+        .game-btn:hover {
+            background: #7b8eff;
+        }
+        .score-box {
+            font-size: 1.5rem;
+            background: #0b0e1c;
+            padding: 0.4rem 1.8rem;
+            border-radius: 40px;
+            display: inline-block;
+            border: 1px solid gold;
+            margin-bottom: 10px;
+        }
+        .info {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1 class="logo rainbow-text">MY HOBBIES</h1>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="hobby.html">Hobby</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="resource.html">Resource</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h2 class="hero-title rainbow-text">Welcome to My Hobby World</h2>
+        <p class="hero-subtitle">Explore hobbies, pictures, and ways to connect!</p>
+        <a href="hobby.html" class="hero-btn">Discover Hobbies</a>
+    </div>
+</section>
+
+<!-- ABOUT ME SECTION -->
+<section class="section">
+    <h2 class="section-title rainbow-text">About Me</h2>
+    <p class="section-text">Hi! I love exploring different hobbies, from photography to drawing and gardening. My hobbies let me express creativity and enjoy every moment.</p>
+</section>
+
+<!-- FEATURED HOBBIES -->
+<section class="section">
+    <h2 class="section-title rainbow-text">Featured Hobbies</h2>
+    <div class="style-grid">
+
+        <div class="style-item rainbow-border">
+            <h3>Dancing</h3>
+            <p>Moving to the beat feels like slipping into another world,
+                where every step, turn, and sway lets you express what you can’t put into words.
+                It’s a moment to feel free, confident, and completely in sync with the music.</p>
+            <a href="https://youtu.be/u5IhtyOsEzE?si=Bi4fdvHhwWSrcarf" class="link" target="_blank">Learn more →</a>
+        </div>
+
+        <div class="style-item rainbow-border">
+            <h3>Singing</h3>
+            <p>Using your voice to shape emotions, whether you’re hitting strong notes or quietly singing to yourself.
+                It’s a way to release stress, build confidence, and connect with feelings that only music can reach.</p>
+            <a href="https://youtu.be/txtKTTb3U8g?si=nAIK5WNXdo8hqZLo" class="link" target="_blank">Learn more →</a>
+        </div>
+
+        <div class="style-item rainbow-border">
+            <h3>Learning</h3>
+            <p>Discovering new ideas that expand your perspective and spark curiosity.
+                Whether it’s a skill, a fact, or a whole new topic,
+                learning feels like opening doors to different worlds and constantly growing.</p>
+            <a href="https://youtu.be/uYEW8BeJ0zY?si=3MXw1WZIyN7FrkRZ" class="link" target="_blank">Learn more →</a>
+        </div>
+
+        <div class="style-item rainbow-border">
+            <h3>Chairball</h3>
+            <p>A fast-paced, high-energy sport that blends teamwork, focus, and quick thinking.
+                Every pass, throw, and point brings a rush of excitement, making the game both competitive and fun.</p>
+            <a href="https://youtu.be/sB3qaHvvTMM?si=zQdB46Ax2yYBFwK1" class="link" target="_blank">Learn more →</a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- MINI GALLERY -->
+<section class="section">
+    <h2 class="section-title rainbow-text">Mini Gallery</h2>
+    <div class="gallery">
+        <div class="glass-card"><img src="a.jpg" alt="Gallery 1"></div>
+        <div class="glass-card"><img src="f.jpg" alt="Gallery 2"></div>
+        <div class="glass-card"><img src="h.jpg" alt="Gallery 3"></div>
+        <div class="glass-card"><img src="l.jpg" alt="Gallery 4"></div>
+    </div>
+    <a href="gallery.html" class="hero-btn" style="margin-top:20px; display:inline-block;">View Full Gallery</a>
+</section>
+
+<!-- ========== ADDED BLOCK BLAST MINI GAME ========== -->
+<section class="section">
+    <h2 class="section-title rainbow-text">🎮 Block Blast Mini Game</h2>
+    <div class="game-container">
+        <div class="game-area">
+            <div class="board-section">
+                <div class="info">
+                    <span class="score-box" id="gameScore">0</span>
+                    <button class="game-btn" id="newGameBtn">🔄 New blocks</button>
+                </div>
+                <div id="board" class="board"></div>
+                <p style="color:#b0bbff; margin-top:10px;">Click a piece then click board to place</p>
+            </div>
+            <div class="pieces-panel">
+                <h3 style="color:#d7b9ff">⬇️ Pieces</h3>
+                <div id="piecesContainer" class="piece-list"></div>
+                <button class="game-btn" id="refreshPiecesBtn">🎲 New pieces</button>
+                <p style="font-size:0.9rem; margin-top:12px;">Clear full rows/columns</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIAL / FUN QUOTE -->
+<section class="section cta">
+    <h2 class="section-title rainbow-text">Fun Quote</h2>
+    <p>"Hobbies are the key to happiness — they color our lives with joy!"</p>
+</section>
+
+<!-- POPUP MODAL -->
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <h2>Welcome!</h2>
+        <p>Check out my hobbies, gallery, and contact page. Have fun exploring!</p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+    // Original modal script (unchanged)
+    window.onload = function() {
+        setTimeout(function() {
+            document.getElementById('myModal').style.display = 'block';
+        }, 2000);
+    };
+    
+    function closeModal() {
+        document.getElementById('myModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        let modal = document.getElementById('myModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    };
+</script>
+
+<!-- ========== BLOCK BLAST GAME SCRIPT (ADDED, SELF-CONTAINED) ========== -->
+<script>
+    (function() {
+        const BOARD_SIZE = 8;
+        let board = Array(BOARD_SIZE).fill().map(() => Array(BOARD_SIZE).fill(0));
+        let currentPieces = [];
+        let selectedPieceIndex = null;
+        let score = 0;
+
+        const pieceLibrary = [
+            [[1]],
+            [[1,1]],
+            [[1,1,1]],
+            [[1,0],[1,1]],
+            [[0,1],[1,1]],
+            [[1,1],[1,1]],
+            [[1,1,1],[0,1,0]],
+            [[0,1,1],[1,1,0]],
+            [[1,1,1,1]],
+        ];
+
+        function getRandomPiece() {
+            const idx = Math.floor(Math.random() * pieceLibrary.length);
+            return pieceLibrary[idx].map(row => row.slice());
+        }
+
+        function refreshPieces() {
+            currentPieces = [getRandomPiece(), getRandomPiece(), getRandomPiece()];
+            selectedPieceIndex = null;
+            renderPieces();
+        }
+
+        function renderPieces() {
+            const container = document.getElementById('piecesContainer');
+            if (!container) return;
+            let html = '';
+            currentPieces.forEach((piece, idx) => {
+                const rows = piece.length;
+                const cols = piece[0].length;
+                html += `<div style="border: ${selectedPieceIndex === idx ? '3px solid #ffd966' : '2px solid transparent'}; border-radius: 20px; padding: 6px; background: #20264d;">`;
+                html += `<div style="display: grid; grid-template-columns: repeat(${cols}, 28px); gap: 4px; justify-content: center;">`;
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        if (piece[r][c] === 1) {
+                            html += `<div class="piece-block" style="width:28px; height:28px;">▪️</div>`;
+                        } else {
+                            html += `<div style="width:28px; height:28px; opacity:0.2;"></div>`;
+                        }
+                    }
+                }
+                html += `</div>`;
+                html += `<button class="game-btn" style="margin-top:6px; padding:4px 10px; font-size:0.8rem;" onclick="window.selectPiece(${idx})">select</button>`;
+                html += `</div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        window.selectPiece = function(index) {
+            selectedPieceIndex = index;
+            renderPieces();
+        };
+
+        function renderBoard() {
+            const boardEl = document.getElementById('board');
+            if (!boardEl) return;
+            let html = '';
+            for (let r = 0; r < BOARD_SIZE; r++) {
+                for (let c = 0; c < BOARD_SIZE; c++) {
+                    const filled = board[r][c] === 1;
+                    html += `<div class="cell ${filled ? 'filled' : ''}" data-row="${r}" data-col="${c}"></div>`;
+                }
+            }
+            boardEl.innerHTML = html;
+            document.querySelectorAll('.cell').forEach(cell => {
+                cell.addEventListener('click', (e) => {
+                    const row = parseInt(e.target.dataset.row);
+                    const col = parseInt(e.target.dataset.col);
+                    attemptPlacePiece(row, col);
+                });
+            });
+        }
+
+        function attemptPlacePiece(r, c) {
+            if (selectedPieceIndex === null || selectedPieceIndex >= currentPieces.length) {
+                alert('Select a piece first!');
+                return;
+            }
+            const piece = currentPieces[selectedPieceIndex];
+            const rows = piece.length;
+            const cols = piece[0].length;
+            if (r + rows > BOARD_SIZE || c + cols > BOARD_SIZE) {
+                alert("Out of bounds");
+                return;
+            }
+            for (let pr = 0; pr < rows; pr++) {
+                for (let pc = 0; pc < cols; pc++) {
+                    if (piece[pr][pc] === 1 && board[r + pr][c + pc] === 1) {
+                        alert("Blocks overlap!");
+                        return;
+                    }
+                }
+            }
+            for (let pr = 0; pr < rows; pr++) {
+                for (let pc = 0; pc < cols; pc++) {
+                    if (piece[pr][pc] === 1) {
+                        board[r + pr][c + pc] = 1;
+                    }
+                }
+            }
+            currentPieces.splice(selectedPieceIndex, 1);
+            selectedPieceIndex = null;
+            let rowsCleared = 0;
+            for (let row = 0; row < BOARD_SIZE; row++) {
+                if (board[row].every(cell => cell === 1)) {
+                    for (let col = 0; col < BOARD_SIZE; col++) board[row][col] = 0;
+                    rowsCleared++;
+                }
+            }
+            for (let col = 0; col < BOARD_SIZE; col++) {
+                let full = true;
+                for (let row = 0; row < BOARD_SIZE; row++) {
+                    if (board[row][col] === 0) { full = false; break; }
+                }
+                if (full) {
+                    for (let row = 0; row < BOARD_SIZE; row++) board[row][col] = 0;
+                    rowsCleared++;
+                }
+            }
+            if (rowsCleared > 0) {
+                score += rowsCleared * 10;
+            }
+            if (currentPieces.length === 0) {
+                currentPieces = [getRandomPiece(), getRandomPiece(), getRandomPiece()];
+            }
+            document.getElementById('gameScore').innerText = score;
+            renderBoard();
+            renderPieces();
+        }
+
+        function newGame() {
+            board = Array(BOARD_SIZE).fill().map(() => Array(BOARD_SIZE).fill(0));
+            score = 0;
+            currentPieces = [getRandomPiece(), getRandomPiece(), getRandomPiece()];
+            selectedPieceIndex = null;
+            document.getElementById('gameScore').innerText = '0';
+            renderBoard();
+            renderPieces();
+        }
+
+        // Wait for DOM and then initialize game (preserves original onload)
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                newGame();
+                document.getElementById('refreshPiecesBtn').addEventListener('click', () => {
+                    if (currentPieces.length > 0) {
+                        currentPieces = [getRandomPiece(), getRandomPiece(), getRandomPiece()];
+                        selectedPieceIndex = null;
+                        renderPieces();
+                    }
+                });
+                document.getElementById('newGameBtn').addEventListener('click', newGame);
+            });
+        } else {
+            newGame();
+            document.getElementById('refreshPiecesBtn').addEventListener('click', () => {
+                if (currentPieces.length > 0) {
+                    currentPieces = [getRandomPiece(), getRandomPiece(), getRandomPiece()];
+                    selectedPieceIndex = null;
+                    renderPieces();
+                }
+            });
+            document.getElementById('newGameBtn').addEventListener('click', newGame);
+        }
+    })();
+</script>
+
+<footer>
+    <p>&copy; 2025 My Hobbies — Explore & Enjoy.</p>
+</footer>
+
+</body>
+</html>
